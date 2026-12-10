@@ -1,0 +1,63 @@
+{
+  "image_processor": {
+    "crop_to_patches": false,
+    "data_format": "channels_first",
+    "default_to_square": true,
+    "do_convert_rgb": true,
+    "do_normalize": true,
+    "do_rescale": true,
+    "do_resize": true,
+    "image_mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "image_processor_type": "GotOcr2ImageProcessor",
+    "image_std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "max_patches": 12,
+    "min_patches": 1,
+    "resample": 3,
+    "rescale_factor": 0.00392156862745098,
+    "size": {
+      "height": 448,
+      "width": 448
+    }
+  },
+  "image_seq_length": 256,
+  "processor_class": "InternVLProcessor",
+  "video_processor": {
+    "crop_to_patches": false,
+    "data_format": "channels_first",
+    "default_to_square": true,
+    "do_convert_rgb": true,
+    "do_normalize": true,
+    "do_rescale": true,
+    "do_resize": true,
+    "do_sample_frames": false,
+    "image_mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "image_std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "initial_shift": true,
+    "max_patches": 12,
+    "min_patches": 1,
+    "resample": 3,
+    "rescale_factor": 0.00392156862745098,
+    "return_metadata": false,
+    "size": {
+      "height": 448,
+      "width": 448
+    },
+    "video_processor_type": "InternVLVideoProcessor"
+  }
+}

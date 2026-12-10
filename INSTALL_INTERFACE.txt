@@ -1,0 +1,13 @@
+COPY THE CONTENTS OF THIS ZIP INTO YOUR EXISTING `project` FOLDER.
+
+If Windows asks whether to merge folders, choose Yes.
+If it asks to replace `backend\server.py`, choose Replace.
+Do not replace/delete Models, Flood_Detection, vlm_flood_adapter_internvl3_8b,
+app.py, or Project_24.ipynb.
+
+Then open Command Prompt in the `project` folder and run:
+    pip install -r requirements_web.txt
+    python -m uvicorn backend.server:app --host 127.0.0.1 --port 8000
+
+Then open:
+    http://127.0.0.1:8000

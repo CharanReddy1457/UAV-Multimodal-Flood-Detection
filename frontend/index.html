@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FloodLens — UAV Flood Scene Analysis</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">F</div>
+      <div>
+        <div class="brand-name">FloodLens</div>
+        <div class="brand-subtitle">UAV Flood Scene Analysis</div>
+      </div>
+    </div>
+    <div class="status"><span></span> Local Analysis</div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">UAV FLOOD INTELLIGENCE</p>
+        <h1>Understand a flood scene<br>from one image.</h1>
+        <p class="hero-text">
+          Upload a UAV image, ask a question, and inspect the visual evidence
+          behind the answer.
+        </p>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="panel input-panel">
+        <div class="panel-title">1. Upload image</div>
+
+        <label class="dropzone" id="dropzone">
+          <input id="imageInput" type="file" accept=".jpg,.jpeg,.png,.webp">
+          <div class="upload-icon">↑</div>
+          <strong>Drop a UAV image here</strong>
+          <span>or click to browse · JPG, PNG, WEBP · max 15 MB</span>
+        </label>
+
+        <div id="previewWrap" class="preview-wrap hidden">
+          <img id="preview" alt="Selected UAV image">
+          <button id="removeImage" class="small-button">Remove</button>
+        </div>
+
+        <div class="panel-title question-title">2. Ask a question</div>
+        <textarea id="question"
+          placeholder="e.g. What is the flood severity?"></textarea>
+
+        <div class="quick-row">
+          <button class="quick">What is the flood severity?</button>
+          <button class="quick">Are there any vehicles present?</button>
+          <button class="quick">How many houses are there?</button>
+          <button class="quick">Are roads visible?</button>
+          <button class="quick">Are houses surrounded by water?</button>
+        </div>
+
+        <button id="analyze" class="analyze-button">
+          <span>Analyze scene</span>
+          <span>→</span>
+        </button>
+
+        <div id="error" class="error hidden"></div>
+      </div>
+
+      <div class="panel result-panel">
+        <div class="panel-title result-heading">Analysis result</div>
+
+        <div id="emptyState" class="empty-state">
+          <div class="empty-mark">◌</div>
+          <h2>Your result will appear here</h2>
+          <p>Upload an image and ask a question to begin.</p>
+        </div>
+
+        <div id="result" class="hidden">
+          <div class="answer-card">
+            <div>
+              <div class="muted-label">ANSWER</div>
+              <div id="answer" class="answer">—</div>
+            </div>
+            <div class="confidence">
+              <div class="muted-label">CONFIDENCE</div>
+              <strong id="confidence">—</strong>
+            </div>
+          </div>
+
+          <div class="metrics" id="metrics">
+            <div class="metric"><span>Water Coverage</span><strong id="waterCoverage">—</strong></div>
+            <div class="metric"><span>Water Attention</span><strong id="waterAttention">—</strong></div>
+            <div class="metric"><span>Houses</span><strong id="houses">—</strong></div>
+            <div class="metric"><span>Roads</span><strong id="roads">—</strong></div>
+            <div class="metric"><span>Vehicles</span><strong id="vehicles">—</strong></div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">Visual evidence</div>
+            <div class="evidence-grid">
+              <div class="evidence-card"><div class="evidence-label">Original</div><div class="evidence-placeholder" id="originalEvidence">—</div></div>
+              <div class="evidence-card"><div class="evidence-label">Water segmentation</div><div class="evidence-placeholder" id="waterEvidence">—</div></div>
+              <div class="evidence-card"><div class="evidence-label">YOLOv8 detection</div><div class="evidence-placeholder" id="yoloEvidence">—</div></div>
+              <div class="evidence-card"><div class="evidence-label">Grad-CAM++</div><div class="evidence-placeholder" id="gradcamEvidence">—</div></div>
+            </div>
+          </div>
+
+          <div class="section explanation">
+            <div class="section-title">Evidence-grounded explanation</div>
+            <p id="explanation">—</p>
+          </div>
+
+          <div class="technical">
+            <span id="route">Route: —</span>
+            <span id="questionType">Question type: —</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
