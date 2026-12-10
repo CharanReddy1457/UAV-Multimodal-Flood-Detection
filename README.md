@@ -2,6 +2,9 @@
 
 This version connects the new web UI to the existing trained flood pipeline.
 
+## Interface Demo
+https://github.com/CharanReddy1457/UAV-Multimodal-Flood-Detection/raw/main/assets/demo.mp4
+
 ## Before running
 
 This folder is designed to be merged into the root of your existing
