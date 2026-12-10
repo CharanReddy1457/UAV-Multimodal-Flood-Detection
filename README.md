@@ -3,8 +3,7 @@
 This version connects the new web UI to the existing trained flood pipeline.
 
 ## Interface Demo
-<video src="https://raw.githubusercontent.com/CharanReddy1457/UAV-Multimodal-Flood-Detection/main/assets/demo.mp4" controls="controls" style="max-width: 100%;">
-</video>
+▶️ **[Watch the FloodLens Interface Demo Video](https://drive.google.com/file/d/1lbDBf_AOx7nRykWdRWjPzFm_hiq20RP-/view?usp=sharing)**
 
 ## Before running
 
